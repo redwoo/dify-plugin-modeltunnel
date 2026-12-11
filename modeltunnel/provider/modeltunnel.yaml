@@ -1,0 +1,94 @@
+provider: modeltunnel
+label:
+  en_US: ModelTunnel
+description:
+  en_US: Claude, GPT, Gemini, DeepSeek, GLM and other frontier models through one ModelTunnel API key.
+icon_small:
+  en_US: icon.svg
+icon_large:
+  en_US: icon.svg
+background: "#111111"
+help:
+  title:
+    en_US: Get your ModelTunnel API key
+  url:
+    en_US: https://modeltunnel.ai/api
+supported_model_types:
+  - llm
+configurate_methods:
+  - predefined-model
+  - customizable-model
+provider_credential_schema:
+  credential_form_schemas:
+    - variable: api_key
+      label:
+        en_US: API key
+      type: secret-input
+      required: true
+      placeholder:
+        en_US: Paste your ModelTunnel key (starts with sk-mt-)
+model_credential_schema:
+  model:
+    label:
+      en_US: Model name
+    placeholder:
+      en_US: Exact ID from modeltunnel.ai/models, like claude-sonnet-5-5
+  credential_form_schemas:
+    - variable: api_key
+      label:
+        en_US: API key
+      type: secret-input
+      required: true
+      placeholder:
+        en_US: Paste your ModelTunnel key (starts with sk-mt-)
+    - variable: context_size
+      label:
+        en_US: Context size (tokens)
+      type: text-input
+      required: true
+      placeholder:
+        en_US: How much text the model reads at once, shown on its page at modeltunnel.ai/models
+    - variable: max_tokens_to_sample
+      label:
+        en_US: Longest reply (tokens)
+      type: text-input
+      required: true
+      default: "4096"
+      placeholder:
+        en_US: The most the model may write in one reply
+    - variable: vision_support
+      label:
+        en_US: Can it read pictures?
+      type: radio
+      required: false
+      default: no_support
+      options:
+        - value: support
+          label:
+            en_US: "Yes"
+        - value: no_support
+          label:
+            en_US: "No"
+    - variable: function_calling_type
+      label:
+        en_US: Can it use tools?
+      type: radio
+      required: false
+      default: no_call
+      options:
+        - value: tool_call
+          label:
+            en_US: "Yes"
+        - value: no_call
+          label:
+            en_US: "No"
+models:
+  llm:
+    position: models/llm/_position.yaml
+    predefined:
+      - models/llm/*.yaml
+extra:
+  python:
+    provider_source: provider/modeltunnel.py
+    model_sources:
+      - models/llm/llm.py

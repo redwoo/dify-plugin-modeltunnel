@@ -1,0 +1,36 @@
+version: 0.0.1
+type: plugin
+author: modeltunnel
+name: modeltunnel
+label:
+  en_US: ModelTunnel
+description:
+  en_US: Use Claude, GPT, Gemini, DeepSeek, GLM and more from ModelTunnel in Dify with one API key.
+icon: icon.svg
+resource:
+  memory: 268435456
+  permission:
+    model:
+      enabled: false
+plugins:
+  models:
+    - provider/modeltunnel.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: 1.0.0
+created_at: 2026-12-12T00:00:00Z
+privacy: PRIVACY.md
+repo: https://github.com/redwoo/dify-plugin-modeltunnel
+contact: support@modeltunnel.ai
+tags:
+  - agent
+network:
+  domains:
+    - modeltunnel.ai
