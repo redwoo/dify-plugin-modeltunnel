@@ -13,6 +13,10 @@ The plugin source is in [`modeltunnel/`](modeltunnel/). It is built with the off
 - Validates the API key by reading the free balance endpoint.
 - Validates custom model names against ModelTunnel's public model catalogue.
 
+## Marketplace status
+
+Submitted for review in [`langgenius/dify-plugins#4248`](https://github.com/langgenius/dify-plugins/pull/4248). Until it is merged, install the `.difypkg` from the [v0.0.1 release](https://github.com/redwoo/dify-plugin-modeltunnel/releases/tag/v0.0.1) or build it locally.
+
 ## Install in Dify
 
 1. Build or download `modeltunnel-0.0.1.difypkg`.
