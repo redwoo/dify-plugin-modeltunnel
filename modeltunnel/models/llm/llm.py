@@ -95,7 +95,7 @@ def plain_error(status: int, response_text: str, model: str = "") -> InvokeError
 
 
 def _public_models() -> dict[str, dict]:
-    """The public model catalogue, keyed by model id. No key and no charge."""
+    """The public model catalogue, keyed by model id. It needs no key."""
     try:
         resp = requests.get(f"{API_BASE}/models", timeout=TIMEOUT)
     except requests.RequestException:
